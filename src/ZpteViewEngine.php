@@ -93,9 +93,9 @@ class ZpteViewEngine implements EngineContract
             }
         }
         // 引擎路径边界三键（tplBaseDir = 视图根的父目录——tplDir 必须位于
-        // 边界内；缓存目录随配置同授）
-        $GLOBALS['siteConf']['tplDir'] = $this->viewsRoot() . '/';
-        $GLOBALS['siteConf']['tplBaseDir'] = dirname($this->viewsRoot()) . '/';
-        $GLOBALS['siteConf']['tplCacheBaseDir'] = $this->cacheDir();
+        // 边界内；缓存目录随配置同授）——走引擎写访问器（不直写 $GLOBALS）
+        \Zandy_Template::setSiteConfValue('tplDir', $this->viewsRoot() . '/');
+        \Zandy_Template::setSiteConfValue('tplBaseDir', dirname($this->viewsRoot()) . '/');
+        \Zandy_Template::setSiteConfValue('tplCacheBaseDir', $this->cacheDir());
     }
 }

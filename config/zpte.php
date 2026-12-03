@@ -15,7 +15,7 @@ return array(
     // 视图扩展名（Finder 识别 + 走 ZPTE 引擎）
     'extensions' => array('.htm', '.zpte'),
 
-    // 默认输出转义上下文（v1.18 安全默认值）：'html'|'js'|'url'|'css'|null（null=引擎默认关闭）
+    // 默认输出转义上下文（安全默认值）：'html'|'js'|'url'|'css'|null（null=引擎默认关闭）
     // 生产环境强烈建议 'html'（XSS 兜底，详见引擎 security.md）
     'default_escape' => null,
 

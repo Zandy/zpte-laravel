@@ -87,9 +87,9 @@ class ZpteViewEngine implements EngineContract
             \Zandy_Template::setValidationEnabled((bool)$this->config['validation']);
         }
         if (isset($this->config['sandbox']) && $this->config['sandbox']) {
-            $GLOBALS['siteConf']['tpl_sandbox'] = true;
+            \Zandy_Template::setSiteConfValue('tpl_sandbox', true);
             if (isset($this->config['sandbox_policy']) && is_array($this->config['sandbox_policy'])) {
-                $GLOBALS['siteConf']['tpl_sandbox_policy'] = $this->config['sandbox_policy'];
+                \Zandy_Template::setSiteConfValue('tpl_sandbox_policy', $this->config['sandbox_policy']);
             }
         }
         // 引擎路径边界三键（tplBaseDir = 视图根的父目录——tplDir 必须位于

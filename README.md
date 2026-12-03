@@ -6,7 +6,7 @@ Laravel 桥：把 [Zandy PHP Template Engine](https://zpte.dev)（ZPTE）接入 
 
 - **零改造接入**：`View::make()` 代码一行不改，Finder 扩展名识别（`.htm` / `.zpte`）
 - **编译缓存**：首请求编译、后续直接 include 产物（opcache 直接受益）；`precompile.php` / `watch.php` CLI 照常适用
-- **默认转义打通**：桥配置 `default_escape => 'html'` 直通引擎 v1.18 安全默认值（XSS 兜底）
+- **默认转义打通**：桥配置 `default_escape => 'html'` 直通引擎默认转义安全开关（XSS 兜底）
 - **沙箱打通**：多租户/用户可写模板场景一键开沙箱（含策略对象）
 - **结构校验转发**：`app('zpte')->validate()` 返回 ZTE 分类诊断
 

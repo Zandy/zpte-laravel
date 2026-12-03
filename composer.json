@@ -1,0 +1,51 @@
+{
+    "name": "zandy/zpte-laravel",
+    "description": "Laravel bridge for Zandy PHP Template Engine — use ZPTE (.htm) as a first-class Laravel view engine",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "template",
+        "zpte",
+        "view",
+        "engine"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Zandy",
+            "homepage": "https://zpte.dev"
+        }
+    ],
+    "homepage": "https://zpte.dev",
+    "support": {
+        "source": "https://github.com/Zandy/zpte-laravel"
+    },
+    "require": {
+        "php": ">=8.0",
+        "laravel/framework": "^9.0|^10.0|^11.0|^12.0",
+        "zandy/php-template-engine": "^1.18 || dev-main"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zpte\\Laravel\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Zpte\\Laravel\\ZpteServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../php-template-engine",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}

@@ -16,7 +16,7 @@ Laravel 桥：把 [Zandy PHP Template Engine](https://zpte.dev)（ZPTE）接入 
 composer require zandy/zpte-laravel
 ```
 
-（引擎 `zandy/php-template-engine` 未上 Packagist 前，先在项目 composer.json 加 VCS 仓库直装——见引擎 README。）
+（引擎与桥均已发布到 Packagist，直接 `composer require` 即可；仅开发未发布版本时才需在 composer.json 加 VCS/path 仓库。）
 
 ## 使用
 

@@ -51,7 +51,7 @@ class ZpteViewEngine implements EngineContract
             $tplDir = $this->viewsRoot() . '/';
         }
 
-        return \Zandy_Template::outString(
+        return \Zpte::outString(
             $name,
             $tplDir,
             $this->cacheDir(),
@@ -81,21 +81,21 @@ class ZpteViewEngine implements EngineContract
     protected function applyEngineConfig()
     {
         if (isset($this->config['default_escape'])) {
-            \Zandy_Template::setDefaultEscape($this->config['default_escape']);
+            \Zpte::setDefaultEscape($this->config['default_escape']);
         }
         if (array_key_exists('validation', $this->config)) {
-            \Zandy_Template::setValidationEnabled((bool)$this->config['validation']);
+            \Zpte::setValidationEnabled((bool)$this->config['validation']);
         }
         if (isset($this->config['sandbox']) && $this->config['sandbox']) {
-            \Zandy_Template::setSiteConfValue('tpl_sandbox', true);
+            \Zpte::setSiteConfValue('tpl_sandbox', true);
             if (isset($this->config['sandbox_policy']) && is_array($this->config['sandbox_policy'])) {
-                \Zandy_Template::setSiteConfValue('tpl_sandbox_policy', $this->config['sandbox_policy']);
+                \Zpte::setSiteConfValue('tpl_sandbox_policy', $this->config['sandbox_policy']);
             }
         }
         // 引擎路径边界三键（tplBaseDir = 视图根的父目录——tplDir 必须位于
         // 边界内；缓存目录随配置同授）——走引擎写访问器（不直写 $GLOBALS）
-        \Zandy_Template::setSiteConfValue('tplDir', $this->viewsRoot() . '/');
-        \Zandy_Template::setSiteConfValue('tplBaseDir', dirname($this->viewsRoot()) . '/');
-        \Zandy_Template::setSiteConfValue('tplCacheBaseDir', $this->cacheDir());
+        \Zpte::setSiteConfValue('tplDir', $this->viewsRoot() . '/');
+        \Zpte::setSiteConfValue('tplBaseDir', dirname($this->viewsRoot()) . '/');
+        \Zpte::setSiteConfValue('tplCacheBaseDir', $this->cacheDir());
     }
 }

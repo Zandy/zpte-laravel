@@ -27,13 +27,13 @@ class ZpteRenderer
     public function render($template, array $data = array())
     {
         $root = rtrim($this->viewsPath(), '/');
-        return \Zandy_Template::outString($template, $root . '/', $this->cachePath(), false, $data);
+        return \Zpte::outString($template, $root . '/', $this->cachePath(), false, $data);
     }
 
     /** 结构校验：返回 true / 错误消息数组（ZTE 码分类） */
     public function validate($template)
     {
-        $errors = \Zandy_Template::validateDetailed($template);
+        $errors = \Zpte::validateDetailed($template);
         return empty($errors) ? true : $errors;
     }
 
@@ -54,10 +54,10 @@ class ZpteRenderer
     protected function applyEngineConfig()
     {
         if (isset($this->config['default_escape'])) {
-            \Zandy_Template::setDefaultEscape($this->config['default_escape']);
+            \Zpte::setDefaultEscape($this->config['default_escape']);
         }
         if (array_key_exists('validation', $this->config)) {
-            \Zandy_Template::setValidationEnabled((bool)$this->config['validation']);
+            \Zpte::setValidationEnabled((bool)$this->config['validation']);
         }
     }
 }
